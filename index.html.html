@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-88">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>الورشة الصناعية - نظام متكامل</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Tajawal -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-industry"></i> الورشة الصناعية</h1>
+            <div class="badge"><i class="fas fa-pen"></i> نظام إدارة متكامل</div>
+        </div>
+
+        <!-- بطاقة إضافة عمل جديد -->
+        <div class="card">
+            <div class="card-title">
+                <i class="fas fa-plus-circle"></i> إضافة عمل جديد
+            </div>
+            <form id="workForm">
+                <div class="form-grid">
+                    <!-- اسم العميل (حقل إجباري) -->
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> اسم العميل <span style="color:#dc2626;">*</span></label>
+                        <input type="text" class="form-control" id="customerName" placeholder="أدخل اسم العميل" required>
+                    </div>
+
+                    <!-- نوع القطعة: باب / شباك (اختياري) -->
+                    <div class="form-group">
+                        <label><i class="fas fa-door-open"></i> نوع القطعة</label>
+                        <select class="form-select" id="itemType">
+                            <option value="">اختياري</option>
+                            <option value="باب">باب</option>
+                            <option value="شباك">شباك</option>
+                        </select>
+                    </div>
+
+                    <!-- نوع العمل (حديد / ألمنيوم) -->
+                    <div class="form-group">
+                        <label><i class="fas fa-tag"></i> نوع العمل</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="workType" value="حديد" checked> <i class="fas fa-grip-lines" style="color:#2563eb;"></i> حديد</label>
+                            <label><input type="radio" name="workType" value="ألمنيوم"> <i class="fas fa-window-maxim" style="color:#2563eb;"></i> ألمنيوم</label>
+                        </div>
+                    </div>
+
+                    <!-- الطول -->
+                    <div class="form-group">
+                        <label><i class="fas fa-ruler-combined"></i> الطول (م)</label>
+                        <input type="number" step="0.01" class="form-control" id="length" placeholder="مثال: 200" required>
+                    </div>
+
+                    <!-- العرض -->
+                    <div class="form-group">
+                        <label><i class="fas fa-ruler"></i> العرض (م)</label>
+                        <input type="number" step="0.01" class="form-control" id="width" placeholder="مثال: 90" required>
+                    </div>
+
+                    <!-- الكسري (اختياري) -->
+                    <div class="form-group">
+                        <label><i class="fas fa-divide"></i> الكسره (اختياري)</label>
+                        <input type="number" step="0.01" class="form-control" id="fraction" placeholder="مثال: 0.3">
+                    </div>
+
+                    <!-- السعر الكلي -->
+                    <div class="form-group">
+                        <label><i class="fas fa-dollar-sign"></i> السعر الكلي (ريال يمني)</label>
+                        <input type="number" step="0.01" class="form-control" id="price" placeholder="مثال: 20,000" required>
+                    </div>
+
+                    <!-- العربون (دفعة مقدمة) -->
+                    <div class="form-group">
+                        <label><i class="fas fa-hand-holding-usd"></i> العربون (ريال يمني)</label>
+                        <input type="number" step="0.01" class="form-control" id="deposit" value="0" placeholder="المبلغ المدفوع مقدمًا">
+                    </div>
+
+                    <!-- تاريخ الاستحقاق -->
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar-alt"></i> تاريخ الإستلام</label>
+                        <input type="date" class="form-control" id="dueDate" required>
+                    </div>
+
+                    <!-- الحالة -->
+                    <div class="form-group">
+                        <label><i class="fas fa-clipboard-check"></i> الحالة</label>
+                        <select class="form-select" id="status">
+                            <option value="معلق">معلق</option>
+                            <option value="قيد التنفيذ" selected>قيد التنفيذ</option>
+                            <option value="منتهي">منتهي</option>
+                        </select>
+                    </div>
+
+                    <!-- ملاحظات (كامل العرض) -->
+                    <div class="form-group full-width">
+                        <label><i class="fas fa-sticky-note"></i> ملاحظات</label>
+                        <textarea class="form-control" id="notes" rows="2" placeholder="أي تفاصيل إضافية..."></textarea>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 15px; justify-content: flex-end; margin-top: 25px; flex-wrap: wrap;">
+                    <button type="reset" class="btn btn-outline"><i class="fas fa-undo"></i> إعادة تعيين</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> حفظ العمل</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- جدول جميع الأعمال -->
+        <div class="table-wrapper">
+            <div class="table-header">
+                <h2><i class="fas fa-tasks"></i> جميع الأعمال</h2>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="بحث باسم العميل...">
+                </div>
+            </div>
+            <div id="tableContainer">
+                <table id="worksTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>العميل</th>
+                            <th>القطعة</th>
+                            <th>نوع العمل</th>
+                            <th>الأبعاد</th>
+                            <th>الكسرة</th>
+                            <th>السعر</th>
+                            <th>العربون</th>
+                            <th>المتبقي</th>
+                            <th>تاريخ الاستحقاق</th>
+                            <th>الحالة</th>
+                            <th>ملاحظات</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                    <tfoot id="tableFooter" class="total-row"></tfoot>
+                </table>
+                <div id="noDataMsg" class="no-data" style="display: none;">
+                    <i class="fas fa-folder-open" style="font-size: 3rem; opacity: 0.5; margin-bottom: 10px;"></i>
+                    <p>لا توجد أعمال مسجلة حالياً</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال عرض أعمال عميل معين -->
+    <div id="customerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalCustomerName">أعمال العميل</h3>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div id="modalBody">
+                <!-- هنا سيتم عرض جدول خاص بالعميل -->
+                <table id="customerWorksTable" style="min-width: 600px;">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>القطعة</th>
+                            <th>نوع العمل</th>
+                            <th>الأبعاد</th>
+                            <th>الكسرة</th>
+                            <th>السعر</th>
+                            <th>العربون</th>
+                            <th>المتبقي</th>
+                            <th>الحالة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customerWorksBody"></tbody>
+                    <tfoot id="customerWorksFooter"></tfoot>
+                </table>
+                <div id="noCustomerWorks" class="no-data" style="display: none;">لا يوجد أعمال لهذا العميل</div>
+                <div style="margin-top: 25px;">
+                    <h4 style="margin-bottom: 15px;"><i class="fas fa-plus-circle"></i> إضافة عمل جديد لهذا العميل</h4>
+                    <form id="addWorkToCustomerForm" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap: 15px;">
+                        <!-- نستخدم نفس الحقول ولكن بدون اسم العميل (مأخوذ من المودال) -->
+                        <input type="hidden" id="modalCustomerNameHidden">
+                        <div class="form-group">
+                            <label>القطعة</label>
+                            <select class="form-control" id="modalItemType">
+                                <option value="">اختياري</option>
+                                <option value="باب">باب</option>
+                                <option value="شباك">شباك</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>نوع العمل</label>
+                            <select class="form-control" id="modalWorkType">
+                                <option value="حديد">حديد</option>
+                                <option value="ألمنيوم">ألمنيوم</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>الطول (م)</label>
+                            <input type="number" step="0.01" class="form-control" id="modalLength" required>
+                        </div>
+                        <div class="form-group">
+                            <label>العرض (م)</label>
+                            <input type="number" step="0.01" class="form-control" id="modalWidth" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الكسرة</label>
+                            <input type="number" step="0.01" class="form-control" id="modalFraction">
+                        </div>
+                        <div class="form-group">
+                            <label>السعر</label>
+                            <input type="number" step="0.01" class="form-control" id="modalPrice" required>
+                        </div>
+                        <div class="form-group">
+                            <label>العربون</label>
+                            <input type="number" step="0.01" class="form-control" id="modalDeposit" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>تاريخ الاستحقاق</label>
+                            <input type="date" class="form-control" id="modalDueDate">
+                        </div>
+                        <div class="form-group">
+                            <label>الحالة</label>
+                            <select class="form-control" id="modalStatus">
+                                <option value="معلق">معلق</option>
+                                <option value="قيد التنفيذ">قيد التنفيذ</option>
+                                <option value="منتهي">منتهي</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>ملاحظات</label>
+                            <textarea class="form-control" id="modalNotes" rows="2"></textarea>
+                        </div>
+                        <div style="grid-column:1/-1; display: flex; gap: 10px; justify-content: flex-end;">
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> حفظ العمل للعميل</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
